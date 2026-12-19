@@ -14,6 +14,22 @@ which spend, and tracks the bills, fees and spend on the cards you hold. The rep
 
 ## App
 
+**Cards**: compare every card's earn rates, caps, fees and exclusions, filtered by spend category.
+
+![Cards page on desktop](docs/screenshots/desktop-cards.png)
+
+**Wallet**: bills and annual fees coming due, which card to use next, and spend against min spend and caps.
+
+![Wallet page on desktop](docs/screenshots/desktop-wallet.png)
+
+On a phone (card list, wallet, card details):
+
+<p>
+  <img src="docs/screenshots/mobile-cards.png" alt="Cards page on mobile" width="260">
+  <img src="docs/screenshots/mobile-wallet.png" alt="Wallet page on mobile" width="260">
+  <img src="docs/screenshots/mobile-detail.png" alt="Card details on mobile" width="260">
+</p>
+
 ```sh
 cd app
 npm install
