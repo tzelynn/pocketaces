@@ -6,6 +6,26 @@ import { billCycles, daysBetween, feeInstance, fmtDate, relDays } from "./dates"
 /** How long after the fee date to keep nagging if it hasn't been checked off. */
 export const FEE_GRACE_DAYS = 30;
 
+/** How long before the fee date the Wallet offers its Waived/Paid check-off. */
+export const FEE_ACTION_DAYS = 30;
+
+/**
+ * When the card next needs something done: its earliest unpaid bill or unchecked annual fee, which may be
+ * in the past if overdue. Null when it has no dates set.
+ */
+export function nextActionDate(card: MyCard, on: Ymd): Ymd | null {
+  const { current, next } = billCycles(card, on);
+  const bill = [current, next].find((c) => c && !card.bills[c.statement])?.due;
+  const fee = feeInstance(card, on, FEE_GRACE_DAYS);
+  return [bill, fee].filter((d): d is Ymd => !!d).sort()[0] ?? null;
+}
+
+/** Cards by soonest next action; ones without dates go last, in the order they were added. */
+export function byNextAction(cards: MyCard[], on: Ymd): MyCard[] {
+  const key = new Map(cards.map((c) => [c, nextActionDate(c, on) ?? "9999-12-31"]));
+  return [...cards].sort((a, b) => key.get(a)!.localeCompare(key.get(b)!));
+}
+
 export interface Reminder {
   /** stable per event and stage, used to avoid repeating a notification */
   key: string;

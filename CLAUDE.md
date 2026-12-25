@@ -38,8 +38,8 @@ npm run deploy     # test + build + wrangler deploy to Cloudflare
 ```
 
 Pushing to `main` (touching `app/**`, `data/build/cards.json` or `config/categories.yaml`) triggers
-`.github/workflows/pages.yml`, which runs `npm test` + `npm run build` and deploys to GitHub Pages
-(no accounts there). Cloudflare hosting with accounts: `specs/app-hosting-cloudflare.md`.
+`.github/workflows/deploy.yml`, which runs `npm run deploy` (test + build + `wrangler deploy`) to Cloudflare,
+the only host. Setup and repo secrets: `specs/app-hosting-cloudflare.md`.
 
 ## Data pipeline architecture
 
@@ -95,8 +95,8 @@ it end-to-end encrypted through a Cloudflare Worker (design and security model: 
   by the in-app list, the service worker's Periodic Background Sync (`src/sw.ts`, reads the same IndexedDB
   keys), and the `.ics` calendar export.
 - Check-offs roll over by key (bills keyed by statement date, fees by fee date) — there is no reset job.
-- `sw.ts` uses `injectManifest`; it has its own `tsconfig.sw.json`. `base: "./"` so the app works under
-  a GitHub Pages project path.
+- `sw.ts` uses `injectManifest`; it has its own `tsconfig.sw.json`. `base: "./"` keeps asset
+  URLs relative.
 - All cards are currently `draft` (unreviewed); the UI badges them and links to sources.
 - **Accounts/sync**: `worker/index.ts` (Worker for `/api/*` + `Vault` Durable Object per account, own
   `tsconfig.worker.json`; `wrangler.jsonc` serves `dist/` as static assets). Client: `src/lib/crypto.ts`

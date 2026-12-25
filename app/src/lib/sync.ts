@@ -69,7 +69,7 @@ async function api<T = Record<string, unknown>>(path: string, body?: unknown): P
   } catch {
     throw new ApiError(0, "You're offline.");
   }
-  // a static host (e.g. GitHub Pages) answers with an HTML 404 page
+  // a static host without the Worker answers with an HTML 404 page
   if (!r.headers.get("content-type")?.includes("application/json")) throw new ApiError(-1, "Sync isn't available on this site.");
   const data = await r.json();
   if (!r.ok) {

@@ -14,7 +14,7 @@ check-offs, spend logs, settings) follow them across devices, updating live. Hos
   relays updates between that account's open WebSockets. There's no D1 database: real-time push needs a
   Durable Object anyway, and keeping each account in its own object means no shared table to leak.
 - The app is still **local-first**. Each device keeps its full copy in IndexedDB as before and works
-  offline; sync is an optional layer (`src/lib/sync.ts`). On a static host (GitHub Pages) `/api` is
+  offline; sync is an optional layer (`src/lib/sync.ts`). On a static host without the Worker, `/api` is
   missing, so the account panel hides itself.
 
 ## Security model

@@ -40,19 +40,19 @@ npm run build      # → app/dist; `npm run preview` serves it with the service 
 
 `npm run dev` and `npm run build` first regenerate `app/public/catalog.json` from
 `data/build/cards.json` and `config/categories.yaml`. After a data refresh, `pocketaces build`
-followed by a push to `main` is all that's needed: `.github/workflows/pages.yml` rebuilds and
-deploys to GitHub Pages. Set **Settings → Pages → Source** to *GitHub Actions* once. Installed apps
+followed by a push to `main` is all that's needed: `.github/workflows/deploy.yml` tests,
+rebuilds and deploys to Cloudflare (repo secrets it needs:
+[specs/app-hosting-cloudflare.md](specs/app-hosting-cloudflare.md#automatic-deploys-from-github)). Installed apps
 pick up the new version from **Settings → Check for updates**, or when they next detect the update.
 
 User data (my cards, notes, bill/fee check-offs, spend logs) is kept on the device in IndexedDB
 with a localStorage mirror, and can be exported as a JSON backup from Settings.
 
-**Accounts and sync** (optional): when hosted on Cloudflare, you can sign in with a username and
+**Accounts and sync** (optional): you can sign in with a username and
 password, and your data syncs live between your devices. It's encrypted on the device with a key
 derived from your password, so the server only stores ciphertext. See
 [specs/app-hosting-cloudflare.md](specs/app-hosting-cloudflare.md) to deploy (free plan) and
-[specs/app-sync-plan.md](specs/app-sync-plan.md) for the design and security model. On GitHub Pages
-the app works as before, without accounts.
+[specs/app-sync-plan.md](specs/app-sync-plan.md) for the design and security model.
 
 ```sh
 cd app
