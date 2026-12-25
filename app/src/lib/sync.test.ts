@@ -26,7 +26,8 @@ describe("encryption", () => {
     const { key, wrapped } = await newDataKey(kek, "alice");
     const state = st({ myCards: [card("c1", { spends: [{ id: "s1", date: "2026-09-01", amount: 12.5 }] })], notes: { x: "hi ✓" } });
     const blob = await sealState(key, "alice", 3, state);
-    expect(blob.ct).not.toContain("hi");
+    // look in the decoded bytes: short strings turn up in random base64 by chance
+    expect(atob(blob.ct.replace(/-/g, "+").replace(/_/g, "/"))).not.toContain("myCards");
 
     // another device: same password → same kek → same data key
     const other = await unwrapDataKey((await keys("alice", "correct horse battery")).kek, "alice", wrapped);
