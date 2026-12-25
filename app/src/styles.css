@@ -319,9 +319,6 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .table-head { display: none; }
 
 @media (min-width: 980px) {
-  .toolbar { flex-direction: row; flex-wrap: wrap; align-items: center; }
-  .toolbar .search { width: 260px; }
-  .filters { flex: 1; }
   .chips { flex-basis: 100%; margin: 0; padding: 2px 0 4px; flex-wrap: wrap; }
 
   .table-head, .card-row {
@@ -482,9 +479,10 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .form { display: flex; flex-direction: column; gap: 14px; }
 .form label, .panel label:not(.toggle):not(.inline) { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); }
 .form label input, .form label select { color: var(--ink); font-size: 0.95rem; }
-fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 legend { padding: 0 6px; font-weight: 600; font-size: 0.9rem; }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid2 input, .grid2 select { width: 100%; min-width: 0; }
 .form-actions { display: flex; justify-content: space-between; gap: 8px; }
 
 /* -- settings ---------------------------------------------------------------------------------- */
