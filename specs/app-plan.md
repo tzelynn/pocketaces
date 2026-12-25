@@ -6,7 +6,7 @@ Companion to [app-functionalities.md](app-functionalities.md). Describes how the
 
 - **Installable PWA** in `app/` (Vite + React + TypeScript, `vite-plugin-pwa`). One codebase serves the
   website and the Android/iOS "Add to Home Screen" app; no app-store builds.
-- **Static hosting** (GitHub Pages via `.github/workflows/pages.yml`), or Cloudflare Workers with
+- **Hosted on Cloudflare Workers** (deployed by `.github/workflows/deploy.yml`), with
   optional accounts that sync an end-to-end encrypted copy between devices
   ([app-sync-plan.md](app-sync-plan.md), [app-hosting-cloudflare.md](app-hosting-cloudflare.md)). The
   server never holds a readable copy of anyone's card data.

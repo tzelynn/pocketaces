@@ -52,31 +52,25 @@ open the same URL (install it with *Add to Home Screen* as before) and sign in. 
 the other devices within about a second while they're open. Devices that were offline or closed catch
 up when they reconnect.
 
-**Moving from GitHub Pages:** browser storage belongs to one website address, so the Cloudflare URL
-starts empty. On the old GitHub Pages site, use **Settings → Download backup**. On the new site, use
-**Restore**, then create your account, or sign in and the restored cards will merge into it. After
-that, you can turn off the Pages deployment (disable `.github/workflows/pages.yml` or set
-**Settings → Pages** to *None*). On Pages the app still works, but without accounts: the sync panel
-hides itself there.
-
 ## 4. Updates
 
-Run `npm run deploy` again after changing the app or refreshing card data (`pocketaces build`).
+Merging to `main` deploys automatically (below). `npm run deploy` still works for a manual deploy.
 Installed apps pick up the new version through **Settings → Check for updates**, as before. Accounts
 and data are untouched by deploys.
 
-### Automatic deploys from GitHub (optional)
+### Automatic deploys from GitHub
 
-Workers Builds deploys on every push without storing Cloudflare credentials in GitHub:
+`.github/workflows/deploy.yml` runs `npm run deploy` when a push to `main` changes `app/**`,
+`data/build/cards.json` or `config/categories.yaml`. It can also be started by hand from the
+**Actions** tab. Add two repository secrets under GitHub → **Settings → Secrets and variables → Actions**:
 
-1. Dashboard → **Workers & Pages** → `pocketaces` → **Settings → Build** → **Connect** your GitHub repo.
-2. Set **Root directory** to `app` and **Build command** to `npm ci && npm test && npm run build`. Leave
-   **Deploy command** as `npx wrangler deploy`.
-3. Under **Build watch paths**, include `app/*`, `data/build/cards.json` and `config/categories.yaml`
-   so data refreshes trigger a deploy. The build reads those files from the repo root, which Workers
-   Builds checks out in full.
+| Secret | Where to get it |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | Cloudflare → **My Profile → API Tokens → Create Token** → **Edit Cloudflare Workers** template, limited to your account (and your zone, if you use a custom domain) |
+| `CLOUDFLARE_ACCOUNT_ID` | `npx wrangler whoami`, or the dashboard's **Workers & Pages** page |
 
-Secrets set with `wrangler secret put` stay as they are across builds.
+`AUTH_PEPPER` and `SIGNUP_CODE` are Worker secrets, not GitHub ones: they stay in Cloudflare as set
+with `wrangler secret put`, and deploys leave them alone.
 
 ## 5. Custom domain (optional, recommended)
 

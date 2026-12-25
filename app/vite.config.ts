@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
-  // relative base: works at the domain root and under a GitHub Pages project path
+  // relative base: works at the domain root and under a sub-path
   base: "./",
   // `npm run dev:api` runs the Worker (accounts + sync) on :8787
   server: { proxy: { "/api": { target: "http://localhost:8787", ws: true } } },
