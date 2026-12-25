@@ -15,7 +15,7 @@ const TABS: { key: Tab; label: string; icon: LucideIcon }[] = [
 
 const fromHash = (): Tab => {
   const h = location.hash.replace("#", "");
-  return TABS.some((t) => t.key === h) ? (h as Tab) : "cards";
+  return TABS.some((t) => t.key === h) ? (h as Tab) : "wallet";
 };
 
 export function App() {
@@ -31,7 +31,7 @@ export function App() {
   }, []);
   useEffect(() => { window.scrollTo(0, 0); }, [tab]);
 
-  // First visit: show the tour once the catalogue (and so the card list its first steps point at) has loaded.
+  // First visit: show the tour once the catalogue (which its card list and sample wallet need) has loaded.
   useEffect(() => { if (catalog && !tourSeen()) startTour(); }, [catalog]);
 
   const go = (t: Tab) => { location.hash = t; };
@@ -43,7 +43,7 @@ export function App() {
     <DemoStore active={demo}>
       <div className="app">
         <header className="topbar">
-          <a className="brand" href="#cards" aria-label="pocket aces home">
+          <a className="brand" href="#wallet" aria-label="pocket aces home">
             <span className="brand-mark"><Spade size={18} fill="currentColor" aria-hidden /></span>
             <span className="brand-name">pocket aces</span>
           </a>

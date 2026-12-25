@@ -62,7 +62,7 @@ const STEPS: Step[] = [
   },
   {
     title: "Bills and annual fees",
-    body: "Tap the pencil on a card to set its statement, due and annual fee dates. Tick bills off as paid and fees as waived; they roll over to the next one by themselves. Miles cards also track when points expire.",
+    body: "Tap the pencil on a card to set its statement, due and annual fee dates. Tick bills off as paid, and fees as waived or paid from a month before they're due; they roll over to the next one by themselves. Cards needing action soonest come first. Miles cards also track when points expire.",
     tab: "wallet",
     target: ".wallet-page .tile",
   },

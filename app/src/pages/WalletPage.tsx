@@ -5,7 +5,7 @@ import {
 import type { CatalogCard, MyCard, SpendPeriod } from "../types";
 import { useUser } from "../lib/store";
 import { billCycles, daysBetween, feeInstance, fmtDate, relDays, spendWindow, spentInWindow, toYmd } from "../lib/dates";
-import { FEE_GRACE_DAYS, type Reminder } from "../lib/reminders";
+import { byNextAction, FEE_ACTION_DAYS, FEE_GRACE_DAYS, type Reminder } from "../lib/reminders";
 import { fmtExpiry, fmtMoney, fmtRate, headlineRule } from "../lib/catalog";
 import { buildIcs } from "../lib/ics";
 import { download } from "../lib/storage";
@@ -36,6 +36,7 @@ export function WalletPage() {
   // Fees checked off while this page is open, so they keep an Undo until the user leaves.
   const [justChecked, setJustChecked] = useState<Record<string, string>>({});
   const cards = state.myCards;
+  const tiles = useMemo(() => byNextAction(cards, on), [cards, on]);
   const guide = useMemo(() => guidance(cards.filter((c) => c.minSpend || c.maxSpend), on, byId), [cards, on, byId]);
 
   const checkBill = (card: MyCard, statement: string, paid: boolean) =>
@@ -72,6 +73,7 @@ export function WalletPage() {
         <Empty icon={Spade} title="Your hand is empty">
           <p>Add the cards you hold to track bill dates, annual fee waivers and spend.</p>
           <button type="button" className="btn primary" onClick={() => setAdding(true)}><Plus size={16} /> Add a card</button>
+          <p>Not sure which to get? <a href="#cards">Browse and compare cards</a></p>
         </Empty>
         <AddCardSheet open={adding} onClose={() => setAdding(false)} onAdded={(id) => { setAdding(false); setEditing(id); }} />
       </div>
@@ -138,7 +140,7 @@ export function WalletPage() {
       )}
 
       <div className="tiles">
-        {cards.map((c) => (
+        {tiles.map((c) => (
           <CardTile key={c.id} card={c} justChecked={justChecked[c.id]} onEdit={() => setEditing(c.id)} onBill={checkBill} onFee={checkFee} />
         ))}
       </div>
@@ -243,7 +245,7 @@ function CardTile({ card, justChecked, onEdit, onBill, onFee }: {
               <button type="button" className="check done" onClick={() => onFee(card, fee, null)} title="Undo">
                 <Undo2 size={14} /> Undo
               </button>
-            ) : (
+            ) : feeIn <= FEE_ACTION_DAYS && (
               <div className="fee-actions">
                 <button type="button" className={`check ${feeIn <= 0 ? "overdue" : feeIn <= state.settings.feeReminderDays ? "soon" : ""}`}
                   onClick={() => onFee(card, fee, "waived")}>Waived</button>

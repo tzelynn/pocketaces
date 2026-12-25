@@ -18,7 +18,7 @@ Companion to [app-functionalities.md](app-functionalities.md). Describes how the
 | Page | Covers |
 |---|---|
 | Cards | Catalogue: filter by reward type / min spend / spend category, sort by reward value / spend cap / min spend, star to add to *My cards* (pinned and highlighted at top), per-card notes (column on desktop, detail sheet on phone) |
-| Wallet | My cards: bill issue/due dates with a paid check-off per statement, annual fee date with waived/paid check-off per year, manual spend log with min-spend and cap progress, "use next" guidance |
+| Wallet | Opens by default. My cards, soonest bill or fee action first: bill issue/due dates with a paid check-off per statement, annual fee date with waived/paid check-off per year (offered from 30 days before), manual spend log with min-spend and cap progress, "use next" guidance |
 | Settings | Update button, install hint, account & sync, reminders, reward valuation, backup/restore |
 
 ## Key decisions

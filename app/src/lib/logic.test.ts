@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Bonus, CatalogCard, MyCard, Rule } from "../types";
 import { DEFAULT_SETTINGS } from "../types";
 import { addDays, billCycles, daysBetween, feeInstance, spendWindow, spentInWindow } from "./dates";
-import { remindersFor, unnotified } from "./reminders";
+import { byNextAction, nextActionDate, remindersFor, unnotified } from "./reminders";
 import {
   activeBonuses, bonusHeadline, bonusValue, effectivePct, fmtConversion, fmtExpiry, hasMonthlyLimits, headlineRule, rateRules, spendCap,
   trackingDefaults,
@@ -263,6 +263,31 @@ describe("points expiry and conversion", () => {
     const none = { rules: [rule()] } as unknown as CatalogCard;
     expect(hasMonthlyLimits(monthly)).toBe(true);
     expect(hasMonthlyLimits(none)).toBe(false);
+  });
+});
+
+describe("wallet order", () => {
+  const paid = { paidAt: "x" };
+  it("uses the unpaid bill, then the next one once paid", () => {
+    const c = card({ statementDay: 25, dueDay: 15 });
+    expect(nextActionDate(c, "2026-11-10")).toBe("2026-11-15");
+    expect(nextActionDate(c, "2026-11-18")).toBe("2026-11-15"); // overdue
+    expect(nextActionDate({ ...c, bills: { "2026-10-25": paid } }, "2026-11-10")).toBe("2026-12-15");
+  });
+  it("uses the annual fee when it comes first, until checked off", () => {
+    const c = card({ statementDay: 25, dueDay: 15, feeDate: "11-12" });
+    expect(nextActionDate(c, "2026-11-10")).toBe("2026-11-12");
+    expect(nextActionDate({ ...c, fees: { "2026-11-12": { status: "waived", at: "x" } } }, "2026-11-10")).toBe("2026-11-15");
+  });
+  it("sorts soonest first, with undated cards last", () => {
+    const cards = [
+      card({ id: "none" }),
+      card({ id: "fee", feeDate: "12-01" }),
+      card({ id: "none2" }),
+      card({ id: "paid", statementDay: 25, dueDay: 15, bills: { "2026-10-25": paid } }),
+      card({ id: "bill", statementDay: 25, dueDay: 15 }),
+    ];
+    expect(byNextAction(cards, "2026-11-10").map((c) => c.id)).toEqual(["bill", "fee", "paid", "none", "none2"]);
   });
 });
 
